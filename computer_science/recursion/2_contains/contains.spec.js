@@ -13,13 +13,13 @@ describe("simple object", () => {
     expect(contains(object, "foo")).toBe(true);
   });
 
-  test.skip("finds present NaN value", () => {
+  test("finds present NaN value", () => {
     const object = { property: NaN };
 
     expect(contains(object, NaN)).toBe(true);
   });
 
-  test.skip("finds present null value", () => {
+  test("finds present null value", () => {
     const object = { property: null };
 
     expect(contains(object, null)).toBe(true);

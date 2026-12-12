@@ -40,13 +40,17 @@ const contains = function(obj,value) {
 	console.log(value)
 	console.log(Object.values(obj).length)
 	
-	// if the array of values has no length]
+	// if the array of values has no length
 	if (Object.values(obj).length === 0) {
 		console.log("false")
 		return false
 	}
 	
-	if (Object.values(obj)[0] === value) {
+	if (
+		Object.values(obj)[0] === value ||
+		(Object.values(obj)[0] === NaN &&
+		value === NaN)
+	) {
 		console.log("true")
 		return true
 	}
