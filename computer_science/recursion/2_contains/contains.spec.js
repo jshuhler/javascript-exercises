@@ -7,7 +7,7 @@ describe("simple object", () => {
     expect(contains(object, 44)).toBe(true);
   });
 
-  test.skip("finds present string", () => {
+  test("finds present string", () => {
     const object = { property: "foo" };
 
     expect(contains(object, "foo")).toBe(true);

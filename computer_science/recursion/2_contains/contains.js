@@ -13,43 +13,47 @@
 // 			look in the nested object to see if any values match the search value (continue recursively as needed for more nested objects)
 // 	if the function looks through the entire passed object and no match is found, return false 
 
-const meaningOfLifeArray = [42];
-const object = {
-	data: {
-		duplicate: "e",
-		stuff: {
-			thing: {
-				banana: NaN,
-				moreStuff: {
-					something: "foo",
-					answer: meaningOfLifeArray,
-				},
-			},
-		},
-		info: {
-			duplicate: "e",
-			magicNumber: 44,
-			empty: null,
-			},
-		},
-	};
+// const meaningOfLifeArray = [42];
+// const object = {
+// 	data: {
+// 		duplicate: "e",
+// 		stuff: {
+// 			thing: {
+// 				banana: NaN,
+// 				moreStuff: {
+// 					something: "foo",
+// 					answer: meaningOfLifeArray,
+// 				},
+// 			},
+// 		},
+// 		info: {
+// 			duplicate: "e",
+// 			magicNumber: 44,
+// 			empty: null,
+// 			},
+// 		},
+// 	};
   
 const contains = function(obj,value) {
 	console.log(Object.keys(obj))
 	console.log(Object.values(obj))
+	console.log(value)
+	console.log(Object.values(obj).length)
+	
+	// if the array of values has no length]
 	if (Object.values(obj).length === 0) {
 		console.log("false")
 		return false
 	}
 	
-	if (Object.values(obj) === value) {
+	if (Object.values(obj)[0] === value) {
 		console.log("true")
 		return true
 	}
 	console.log("didn't hit an if statement")
 };
 
-contains(object,"e")
+// contains(object,"e")
 
 // Do not edit below this line
-// module.exports = contains;
+module.exports = contains;
