@@ -25,39 +25,39 @@ describe("simple object", () => {
     expect(contains(object, null)).toBe(true);
   });
 
-  test.skip("finds value when present but not in 'first' property", () => {
+  test("finds value when present but not in 'first' property", () => {
     const object = { property1: "foo", property2: "bar" };
 
     expect(contains(object, "bar")).toBe(true);
   });
 
-  test.skip("finds a present array", () => {
+  test("finds a present array", () => {
     const arrayToFind = [42];
     const object = { property: arrayToFind };
 
     expect(contains(object, arrayToFind)).toBe(true);
   });
 
-  test.skip("finds a present object", () => {
+  test("finds a present object", () => {
     const objectToFind = { property: 42 };
     const object = { property: objectToFind };
 
     expect(contains(object, objectToFind)).toBe(true);
   });
 
-  test.skip("detects when given value is not present", () => {
+  test("detects when given value is not present", () => {
     const object = { property: "foo" };
 
     expect(contains(object, "bar")).toBe(false);
   });
 
-  test.skip("does not mistake strings for numbers", () => {
+  test("does not mistake strings for numbers", () => {
     const object = { property: 44 };
 
     expect(contains(object, "44")).toBe(false);
   });
 
-  test.skip("only finds non-primitive if referentially equal", () => {
+  test("only finds non-primitive if referentially equal", () => {
     const objectToFind = { property: 42 };
     const differentObjectThatOnlyLooksTheSame = { property: 42 };
     const object = { property: differentObjectThatOnlyLooksTheSame };

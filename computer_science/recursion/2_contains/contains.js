@@ -4,7 +4,7 @@
 // 	}
 // };
 
-// PSEUDOCODE 
+// OLD, OUT OF DATE PSEUDOCODE 
 // if there is no value in the passed object, return false
 // otherwise,
 // 	look in the passed object to see if any of the values one level deep match the search value
@@ -20,13 +20,24 @@
 
 // current iteration of function
 const contains = function(obj,value) {
-	for (const val in obj) {
-		console.log(val.value)
+	let values = Object.values(obj)
+	for (const element of values) {
+		// if the value is an object, the function is called again on that object
+		if (typeof(element) === Object) {
+			contains(element,value)
+		// if the element is present in the current array (including NaN)
+		} else if (element === value || Object.is(element,value)) {
+			console.log("true")
+			return true
+		}
 	}
+	// if the element isn't found
+	console.log("false")
+	return false
 }
 
-const object = { property: 44 };
-contains(object,44)
+// const object = { property1: "foo", property2: "bar" }
+// contains(object, "bar")
 
 
 // previous try, renamed to contains2 to keep for ideas as needed.
@@ -47,4 +58,4 @@ const contains2 = function(obj,value) {
 };
 
 // Do not edit below this line
-// module.exports = contains;
+module.exports = contains;
