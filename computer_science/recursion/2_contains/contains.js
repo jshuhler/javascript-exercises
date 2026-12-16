@@ -13,51 +13,38 @@
 // 			look in the nested object to see if any values match the search value (continue recursively as needed for more nested objects)
 // 	if the function looks through the entire passed object and no match is found, return false 
 
-// const meaningOfLifeArray = [42];
-// const object = {
-// 	data: {
-// 		duplicate: "e",
-// 		stuff: {
-// 			thing: {
-// 				banana: NaN,
-// 				moreStuff: {
-// 					something: "foo",
-// 					answer: meaningOfLifeArray,
-// 				},
-// 			},
-// 		},
-// 		info: {
-// 			duplicate: "e",
-// 			magicNumber: 44,
-// 			empty: null,
-// 			},
-// 		},
-// 	};
-  
+// BETTER PSEUDOCODE
+// if the searched value is in the first level of the passed object, return true
+// 	otherwise, if there is an object nested in the original object, call the function on that object again recursively
+// 	if there are no more nested objects and the value has not been found, return false
+
+// current iteration of function
 const contains = function(obj,value) {
-	console.log(Object.keys(obj))
-	console.log(Object.values(obj))
-	console.log(value)
-	console.log(Object.values(obj).length)
-	
+	for (const val in obj) {
+		console.log(val.value)
+	}
+}
+
+const object = { property: 44 };
+contains(object,44)
+
+
+// previous try, renamed to contains2 to keep for ideas as needed.
+const contains2 = function(obj,value) {	
 	// if the array of values has no length
 	if (Object.values(obj).length === 0) {
 		console.log("false")
 		return false
 	}
-	
-	if (
-		Object.values(obj)[0] === value ||
+	// 
+	if (Object.values(obj)[0] === value ||
 		(Object.values(obj)[0] === NaN &&
 		value === NaN)
-	) {
+	){
 		console.log("true")
 		return true
 	}
-	console.log("didn't hit an if statement")
 };
 
-// contains(object,"e")
-
 // Do not edit below this line
-module.exports = contains;
+// module.exports = contains;
