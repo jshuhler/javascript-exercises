@@ -19,12 +19,12 @@ const contains = function(obj,value) {
 	for (const element of values) {
 		if (element === value || Object.is(element,value)) {
 			return true
-		} else if (contains(element,value) === true) {
+		// } else if (contains(element,value) === true) {
+		// 	return true
+		} else if (typeof(element) === "object" && contains(element,value) === true) {
 			return true
-		} else if (typeof(element) === "object") {
-			contains(element,value)
-		} else {
-			return false
+		// } else {
+		// 	return false
 		}
 
 
@@ -36,7 +36,7 @@ const contains = function(obj,value) {
 		// 	let solved = true
 		// 	return solved
 		// }
-	}
+	} return false
 	// if (solved === true) {
 	// 	console.log("true")
 	// 	return true
