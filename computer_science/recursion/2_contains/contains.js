@@ -20,20 +20,25 @@
 
 // current iteration of function
 const contains = function(obj,value) {
+	let solved = false
 	let values = Object.values(obj)
 	for (const element of values) {
 		// if the value is an object, the function is called again on that object
-		if (typeof(element) === Object) {
+		if (typeof(element) === "object") {
 			contains(element,value)
-		// if the element is present in the current array (including NaN)
+		// if the element is present in the current array created by Object.values() (including NaN)
 		} else if (element === value || Object.is(element,value)) {
-			console.log("true")
-			return true
+			let solved = true
+			return solved
 		}
 	}
-	// if the element isn't found
-	console.log("false")
-	return false
+	if (solved === true) {
+		console.log("true")
+		return true
+	} else if (solved === false) {
+		console.log("false")
+		return false
+	}
 }
 
 // const object = { property1: "foo", property2: "bar" }

@@ -67,7 +67,7 @@ describe("simple object", () => {
 });
 
 describe("nested objects", () => {
-  test.skip("finds present number", () => {
+  test("finds present number", () => {
     const object = { property: { nestedProperty: 44 } };
 
     expect(contains(object, 44)).toBe(true);
