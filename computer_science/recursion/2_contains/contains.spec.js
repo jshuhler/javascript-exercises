@@ -73,19 +73,19 @@ describe("nested objects", () => {
     expect(contains(object, 44)).toBe(true);
   });
 
-  test.skip("finds present string", () => {
+  test("finds present string", () => {
     const object = { property: { nestedProperty: "foo" } };
 
     expect(contains(object, "foo")).toBe(true);
   });
 
-  test.skip("finds present null", () => {
+  test("finds present null", () => {
     const object = { property: { nestedProperty: null } };
 
     expect(contains(object, null)).toBe(true);
   });
 
-  test.skip("finds value when present but not in the 'first' nested object", () => {
+  test("finds value when present but not in the 'first' nested object", () => {
     const object = {
       property1: { nestedProperty: "foo" },
       property2: { nestedProperty: "bar" },
@@ -94,20 +94,20 @@ describe("nested objects", () => {
     expect(contains(object, "bar")).toBe(true);
   });
 
-  test.skip("finds value when present and nested within an array", () => {
+  test("finds value when present and nested within an array", () => {
     const object = { property: ["bar"] };
 
     expect(contains(object, "bar")).toBe(true);
   });
 
-  test.skip("finds a present array", () => {
+  test("finds a present array", () => {
     const nonPrimitive = [42];
     const object = { property: { nestedProperty: nonPrimitive } };
 
     expect(contains(object, nonPrimitive)).toBe(true);
   });
 
-  test.skip("detects when given value is not present", () => {
+  test("detects when given value is not present", () => {
     const object = {
       property1: { nestedProperty: "foo" },
       property2: { nestedProperty: "bar" },
@@ -116,7 +116,7 @@ describe("nested objects", () => {
     expect(contains(object, "not here!")).toBe(false);
   });
 
-  test.skip("finds value present in a very deeply nested object", () => {
+  test("finds value present in a very deeply nested object", () => {
     const object = {
       property: {
         nestedProperty: {
@@ -130,7 +130,7 @@ describe("nested objects", () => {
     expect(contains(object, "foo")).toBe(true);
   });
 
-  test.skip("finds value present in a very complex object", () => {
+  test("finds value present in a very complex object", () => {
     const object = {
       property1: {
         nestedProperty: {
