@@ -1,9 +1,3 @@
-// const contains = function(object,value) {
-// 	if (Object.values(object).includes(value) === true) {
-// 		return true
-// 	}
-// };
-
 // OLD, OUT OF DATE PSEUDOCODE 
 // if there is no value in the passed object, return false
 // otherwise,
@@ -23,22 +17,33 @@ const contains = function(obj,value) {
 	let solved = false
 	let values = Object.values(obj)
 	for (const element of values) {
-		// if the value is an object, the function is called again on that object
-		if (typeof(element) === "object") {
+		if (element === value || Object.is(element,value)) {
+			return true
+		} else if (contains(element,value) === true) {
+			return true
+		} else if (typeof(element) === "object") {
 			contains(element,value)
-		// if the element is present in the current array created by Object.values() (including NaN)
-		} else if (element === value || Object.is(element,value)) {
-			let solved = true
-			return solved
+		} else {
+			return false
 		}
+
+
+		// // if the value is an object, the function is called again on that object
+		// if (typeof(element) === "object") {
+		// 	contains(element,value)
+		// // if the element is present in the current array created by Object.values() (including NaN)
+		// } else if (element === value || Object.is(element,value)) {
+		// 	let solved = true
+		// 	return solved
+		// }
 	}
-	if (solved === true) {
-		console.log("true")
-		return true
-	} else if (solved === false) {
-		console.log("false")
-		return false
-	}
+	// if (solved === true) {
+	// 	console.log("true")
+	// 	return true
+	// } else if (solved === false) {
+	// 	console.log("false")
+	// 	return false
+	// }
 }
 
 // const object = { property1: "foo", property2: "bar" }
