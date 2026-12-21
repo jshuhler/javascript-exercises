@@ -12,22 +12,17 @@
 // the above might be the answer and I think that's just closure.
 
 const totalIntegers = function(arr) {
-    function (incrementCount) {
-        let count = 0
-        count += 1
-        return count
-    }
+
     let count = 0
+    if (arr )
     let values = Object.values(arr)
     for (const element of values) {
-        console.log(typeof element)
         if (Number.isInteger(element)) {
             count += 1
         } else if (typeof(element) === "object") {
-            totalIntegers(element)
+            count += totalIntegers(element)
         }
     }
-    console.log(count)
     return count
 };
 
