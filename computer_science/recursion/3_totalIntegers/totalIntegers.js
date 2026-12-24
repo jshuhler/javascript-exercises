@@ -12,14 +12,10 @@
 // the above might be the answer and I think that's just closure.
 
 const totalIntegers = function(arr) {
-
     let count = 0
     if (typeof arr != "object") {
         return
     }
-    // if (arr === null) {
-    //     return
-    // }
     let values = Object.values(arr)
     for (const element of values) {
         if (Number.isInteger(element)) {
@@ -28,12 +24,8 @@ const totalIntegers = function(arr) {
             count += totalIntegers(element)
         }
     }
-    console.log(count)
     return count
 };
-
-// totalIntegers([NaN, [[{}], 555 ], '444', [], 74.0, undefined, [[() => {}], [4], Infinity, [[[], -44.0], [null, '-4'], NaN [[]], 6]], () => {}, [[], [-Infinity, ['4'], [4.7, -46.7], NaN]]])
-// totalIntegers([null,'-4'])
 
 // Do not edit below this line
 module.exports = totalIntegers;
