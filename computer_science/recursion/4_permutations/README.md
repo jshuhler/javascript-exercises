@@ -22,3 +22,4 @@ Links
 https://en.wikipedia.org/wiki/Permutation
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
+this feels like cheating, just taking this idea. not sure how I would ever arrive at this solution on my own, though. https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/
