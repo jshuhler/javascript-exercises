@@ -18,8 +18,12 @@ Ideas
     - copyWithin()
     - shift() & splice()
 
-Links
-https://en.wikipedia.org/wiki/Permutation
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
-this feels like cheating, just taking this idea. not sure how I would ever arrive at this solution on my own, though. https://www.geeksforgeeks.org/javascript/how-to-shuffle-the-elements-of-an-array-in-javascript/
+Psudeocode
+- Receive array as argument
+- if Array length === 0, return that empty array
+- otherwise, loop through the array
+    - remove the first index, hold on the side
+    - if what is left is an array, call the function on it
+    - push the held first element back into the array
+    - push that array back into the outputArray
+    
