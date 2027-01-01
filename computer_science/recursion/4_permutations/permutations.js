@@ -6,6 +6,7 @@ const permutations = function(array) {
         const workingArray = array.slice();
         for (let i = 0; i < array.length; i++) {
             // let removedElement = array
+            const nestedWorkingArray = workingArray.slice()
             let removedElement = workingArray 
                 .splice(i,1)
                 .shift();
@@ -16,7 +17,7 @@ const permutations = function(array) {
             outputArray.push(perm)
         }
     }
-    console.log(outputArray)
+    console.log(outputArray) 
     return outputArray;
 };
 
