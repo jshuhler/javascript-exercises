@@ -3,32 +3,22 @@ const permutations = function(array) {
     if (array.length < 1) {
         outputArray.push(array)
     } else {
-        // remove the first element, if the remaining array has 2 or more elements, call the function on it again
-        let workingArray = [];
+        const workingArray = array.slice();
         for (let i = 0; i < array.length; i++) {
-            let firstElement = array.shift();
-            permutations(array)
-            // outputArray.push(perm[i].splice(0,0,firstElement));
-            outputArray.push(firstElement)
+            // let removedElement = array
+            let removedElement = workingArray 
+                .splice(i,1)
+                .shift();
+            // let perm = permutations(array)
+            let perm = permutations(workingArray) 
+            console.log("perm: ",perm)
+            perm.splice(0,0,removedElement)
+            outputArray.push(perm)
         }
     }
     console.log(outputArray)
     return outputArray;
 };
-
-// const permutations = function(array) {
-//     let outputArray = [];
-//     for (let i = 0; i < array.length; i++) {
-//         let firstElement = array.shift();
-//         if (array.length < 1) {
-//             outputArray.splice(0,0,firstElement)
-//             outputArray.push(array)
-//         } else { 
-//             permutations(array)
-//         }
-//     }
-//     return outputArray
-// }
 
 // permutations([1])
 permutations([1, 2])
