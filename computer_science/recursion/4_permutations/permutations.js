@@ -1,23 +1,23 @@
 const permutations = function(array) {
     let outputArray = [];
     if (array.length < 1) {
-        outputArray.push(array)
+        return array
     } else {
-        const workingArray = array.slice();
         for (let i = 0; i < array.length; i++) {
-            // let removedElement = array
+            const workingArray = array.slice();
             const nestedWorkingArray = workingArray.slice()
+            // let removedElement = array
             let removedElement = workingArray 
                 .splice(i,1)
                 .shift();
             // let perm = permutations(array)
-            let perm = permutations(workingArray) 
+            let perm = permutations(workingArray)
             console.log("perm: ",perm)
             perm.splice(0,0,removedElement)
             outputArray.push(perm)
         }
     }
-    console.log(outputArray) 
+    console.log("outputArray: ",outputArray) 
     return outputArray;
 };
 
